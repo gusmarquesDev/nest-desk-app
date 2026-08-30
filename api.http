@@ -1,8 +1,21 @@
-### ─── USERS ───────────────────────────────────────────────
+### ─── AUTH ───────────────────────────────────────────────────────
+
+# @name login
+POST http://localhost:8080/realms/desk/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+client_id=desk-frontend&grant_type=password&username=gust&password=gus1234
+
+###
+@token = {{login.response.body.access_token}}
+
+
+### ─── USERS ───────────────────────────────────────────────────────
 
 # @name createUser
 POST http://localhost:3000/users
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "name": "Gustavo07",
@@ -15,13 +28,16 @@ Content-Type: application/json
 
 ###
 GET http://localhost:3000/users
+Authorization: Bearer {{token}}
 
 ###
 GET http://localhost:3000/users/{{user_id}}
+Authorization: Bearer {{token}}
 
 ###
-PATCH http://localhost:3000/users/{{user_id }}
+PATCH http://localhost:3000/users/{{user_id}}
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "name": "Gustavo Atualizado"
@@ -29,20 +45,19 @@ Content-Type: application/json
 
 ###
 DELETE http://localhost:3000/users/{{user_id}}
-# DELETE http://localhost:3000/users/3494be68-7a3f-4227-8cbf-89e6c4e2e8bb
+Authorization: Bearer {{token}}
 
 
-### ─── TICKETS ──────────────────────────────────────────────
+### ─── TICKETS ──────────────────────────────────────────────────────
 
 # @name createTicket
 POST http://localhost:3000/tickets
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "title": "Chamado 03357",
-  "description": "Erro ao abrir o portal",
-  "requesterId" : "79a5e873-e550-4212-948b-d1190890bc8d"
-
+  "description": "Erro ao abrir o portal"
 }
 
 ###
@@ -50,38 +65,43 @@ Content-Type: application/json
 
 ###
 GET http://localhost:3000/tickets
+Authorization: Bearer {{token}}
 
 ###
 GET http://localhost:3000/tickets/{{ticket_id}}
+Authorization: Bearer {{token}}
 
 ###
 PATCH http://localhost:3000/tickets/{{ticket_id}}
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
-  "status": "IN_PROGRESS",
-  "assigneeId": "{{user_id}}"
+  "status": "IN_PROGRESS"
 }
 
 ###
-PATCH http://localhost:3000/tickets/4d79c6d5-8d87-474f-adaf-926a7f2bd83c/assign/f16a04c1-6657-47e3-83b0-f0e2bdf1e576
+POST http://localhost:3000/tickets/{{ticket_id}}/assign/{{user_id}}
+Authorization: Bearer {{token}}
 
 ###
 DELETE http://localhost:3000/tickets/{{ticket_id}}
+Authorization: Bearer {{token}}
 
 
-### ─── MESSAGES ─────────────────────────────────────────────
+### ─── MESSAGES ─────────────────────────────────────────────────────
 
 # @name createMessage
 POST http://localhost:3000/messages
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "ticketId": "{{ticket_id}}",
-  "authorId": "{{user_id}}",
   "content": "Estou verificando o problema.",
   "isInternal": false
 }
 
 ###
 GET http://localhost:3000/tickets/{{ticket_id}}/messages
+Authorization: Bearer {{token}}

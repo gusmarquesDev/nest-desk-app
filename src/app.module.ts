@@ -10,6 +10,7 @@ import { UsersModule } from './users/users.module.js';
 import { Message } from './messages/entities/message.entity.js';
 
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { AuthModule } from './auth/auth.module.js';
 
 @Module({
   imports: [
@@ -36,6 +37,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
     //   entities: [Ticket, User, Message], // registra todas entidades que posso usar. 
     //   synchronize: true, // indentifica os modelos e ja cria as tabelas para mim 
     // }),
+    AuthModule,
     TicketsModule,
     MessagesModule,
     UsersModule],

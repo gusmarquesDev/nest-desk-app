@@ -4,9 +4,6 @@ export class CreateMessageDto {
   @IsUUID()
   ticketId: string;
 
-  @IsUUID()
-  authorId: string;
-
   @IsString()
   @IsNotEmpty()
   content: string;

@@ -15,9 +15,8 @@ export class TicketsService {
     private readonly usersService: UsersService,
   ){}
 
-  async create(createTicketDto: CreateTicketDto) {
-    await this.usersService.findOne(createTicketDto.requesterId);
-    return this.ticketRepository.save(new Ticket(createTicketDto));
+  async create(dto: CreateTicketDto & { requesterId: string }) {
+    return this.ticketRepository.save(new Ticket(dto));
   }
 
    async assign(id: string, agentId: string): Promise<Ticket> {

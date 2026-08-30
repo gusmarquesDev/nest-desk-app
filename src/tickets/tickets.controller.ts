@@ -1,15 +1,23 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Body, Controller, Delete, Get, Param,
+  ParseUUIDPipe, Patch, Post, UseGuards,
+} from '@nestjs/common';
 import { TicketsService } from './tickets.service.js';
 import { CreateTicketDto } from './dto/create-ticket.dto.js';
 import { UpdateTicketDto } from './dto/update-ticket.dto.js';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
+import { RolesGuard } from '../auth/roles.guard.js';
+import { Roles } from '../auth/roles.decorator.js';
+import { CurrentUser } from '../auth/current-user.decorator.js';
 
 @Controller('tickets')
+@UseGuards(JwtAuthGuard)
 export class TicketsController {
   constructor(private readonly ticketsService: TicketsService) {}
 
   @Post()
-  create(@Body() createTicketDto: CreateTicketDto) {
-    return this.ticketsService.create(createTicketDto);
+  create(@Body() dto: CreateTicketDto, @CurrentUser() user: any) {
+    return this.ticketsService.create({ ...dto, requesterId: user.id });
   }
 
   @Get()
@@ -18,27 +26,24 @@ export class TicketsController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  findOne(@Param('id', ParseUUIDPipe) id: string) {
     return this.ticketsService.findOne(id);
   }
 
-  @Patch(':id/assign/:agentId')
-  assign(@Param('id') id: string, @Param('agentId') agentId: string) {
+  @Post(':id/assign/:agentId')
+  @UseGuards(RolesGuard)
+  @Roles('AGENT', 'ADMIN')
+  assign(@Param('id', ParseUUIDPipe) id: string, @Param('agentId', ParseUUIDPipe) agentId: string) {
     return this.ticketsService.assign(id, agentId);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateTicketDto: UpdateTicketDto) {
-    return this.ticketsService.update(id, updateTicketDto);
+  update(@Param('id', ParseUUIDPipe) id: string, @Body() dto: UpdateTicketDto) {
+    return this.ticketsService.update(id, dto);
   }
-  
-  // @Patch(':id/assign')
-  // assign(@Param('id') id: string, @Body('agentId') agentId: string) {
-  //   return this.ticketsService.assign(id, agentId);
-  // }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
+  remove(@Param('id', ParseUUIDPipe) id: string) {
     return this.ticketsService.remove(+id);
   }
 }

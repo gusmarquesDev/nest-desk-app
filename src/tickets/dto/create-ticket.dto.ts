@@ -8,9 +8,6 @@ export class CreateTicketDto {
     @IsString()
     description: string;
     
-    @IsUUID()
-    requesterId: string;
-
     @IsOptional()
     @IsUUID()
     assigneeId?: string | null;
