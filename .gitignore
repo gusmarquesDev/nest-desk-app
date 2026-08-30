@@ -45,3 +45,6 @@ pids
 *.pid.lock
 .temp
 .tmp
+
+# Markdown
+*.md
