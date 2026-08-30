@@ -2,7 +2,6 @@
 
 import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
 import  crypto from 'crypto';
-
 export enum TicketStatus {
   OPEN = 'OPEN',
   IN_PROGRESS = 'IN_PROGRESS',
@@ -26,7 +25,7 @@ export class Ticket {
 
   @Column('text')
   description: string;
-
+  
   @Column({type: 'simple-enum', enum: TicketStatus, default: TicketStatus.OPEN})
   status: TicketStatus;
 

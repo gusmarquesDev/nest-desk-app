@@ -22,10 +22,20 @@ export class TicketsController {
     return this.ticketsService.findOne(id);
   }
 
+  @Patch(':id/assign/:agentId')
+  assign(@Param('id') id: string, @Param('agentId') agentId: string) {
+    return this.ticketsService.assign(id, agentId);
+  }
+
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateTicketDto: UpdateTicketDto) {
     return this.ticketsService.update(id, updateTicketDto);
   }
+  
+  // @Patch(':id/assign')
+  // assign(@Param('id') id: string, @Body('agentId') agentId: string) {
+  //   return this.ticketsService.assign(id, agentId);
+  // }
 
   @Delete(':id')
   remove(@Param('id') id: string) {

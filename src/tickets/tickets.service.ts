@@ -1,9 +1,10 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateTicketDto } from './dto/create-ticket.dto.js';
 import { UpdateTicketDto } from './dto/update-ticket.dto.js';
 import { InjectRepository,  } from '@nestjs/typeorm';
-import { Ticket, TicketStatus } from './entities/ticket.entity.js';
+import { Ticket } from './entities/ticket.entity.js';
 import { Repository } from 'typeorm';
+import { UsersService } from '../users/users.service.js';
 
 @Injectable()
 export class TicketsService {
@@ -11,15 +12,20 @@ export class TicketsService {
   constructor(
     @InjectRepository(Ticket)
     private ticketRepository: Repository<Ticket>,
+    private readonly usersService: UsersService,
   ){}
 
-  create(createTicketDto: CreateTicketDto) { // DTO - Data Transfer Object 
-    const ticket = new Ticket(createTicketDto)
-     if(createTicketDto.createdAt){
-      ticket.status = TicketStatus.OPEN
-     }
+  async create(createTicketDto: CreateTicketDto) {
+    await this.usersService.findOne(createTicketDto.requesterId);
+    return this.ticketRepository.save(new Ticket(createTicketDto));
+  }
 
-     return this.ticketRepository.save(ticket)
+   async assign(id: string, agentId: string): Promise<Ticket> {
+    const ticket = await this.findOne(id);
+    // regra: só atribui a um agente
+    await this.usersService.ensureIsAgent(agentId);
+    ticket.assigneeId = agentId;
+    return this.ticketRepository.save(ticket);
   }
 
   findAll() {

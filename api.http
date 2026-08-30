@@ -5,8 +5,8 @@ POST http://localhost:3000/users
 Content-Type: application/json
 
 {
-  "name": "Gustavo",
-  "email": "gustavo@email.com",
+  "name": "Gustavo07",
+  "email": "gustavo08@email.com",
   "role": "AGENT"
 }
 
@@ -41,8 +41,8 @@ Content-Type: application/json
 {
   "title": "Chamado 03357",
   "description": "Erro ao abrir o portal",
-  "requesterId": "{{user_id}}",
-  "priority": "HIGH"
+  "requesterId" : "79a5e873-e550-4212-948b-d1190890bc8d"
+
 }
 
 ###
@@ -62,6 +62,9 @@ Content-Type: application/json
   "status": "IN_PROGRESS",
   "assigneeId": "{{user_id}}"
 }
+
+###
+PATCH http://localhost:3000/tickets/4d79c6d5-8d87-474f-adaf-926a7f2bd83c/assign/f16a04c1-6657-47e3-83b0-f0e2bdf1e576
 
 ###
 DELETE http://localhost:3000/tickets/{{ticket_id}}

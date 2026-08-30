@@ -1,7 +1,7 @@
-import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { User } from './entities/user.entity.js';
+import { User, UserRole } from './entities/user.entity.js';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 
@@ -12,6 +12,13 @@ export class UsersService {
     @InjectRepository(User)
     private readonly userRepo: Repository<User>,
   ) {}
+
+  async ensureIsAgent(id: string): Promise<void> {
+  const user = await this.findOne(id); // já lança 404 se não existir
+  if (user.role !== UserRole.AGENT) {
+    throw new BadRequestException('O responsável precisa ser um agente.');
+  }
+}
 
   async create(dto: CreateUserDto): Promise<User> {
     const exists = await this.userRepo.findOne({ where: { email: dto.email } });
