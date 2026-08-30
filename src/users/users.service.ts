@@ -13,6 +13,15 @@ export class UsersService {
     private readonly userRepo: Repository<User>,
   ) {}
 
+  async upsertFromToken(payload: { id: string; email: string; name: string; roles: string[] }): Promise<void> {
+    const role = (['ADMIN', 'AGENT', 'CUSTOMER'] as UserRole[])
+      .find((r) => payload.roles.includes(r)) ?? UserRole.CUSTOMER;
+    await this.userRepo.upsert(
+      { id: payload.id, email: payload.email, name: payload.name ?? payload.email.split('@')[0], role },
+      ['id'],
+    );
+  }
+
   async ensureIsAgent(id: string): Promise<void> {
   const user = await this.findOne(id); // já lança 404 se não existir
   if (user.role !== UserRole.AGENT) {

@@ -2,18 +2,19 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
 import { ValidationPipe } from '@nestjs/common';
 import { AllExceptionsFilter } from './common/http-excption.filter.js';
-
+import { UserSyncInterceptor } from './auth/user-sync.interceptor.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-   app.useGlobalPipes(
+  app.useGlobalPipes(
     new ValidationPipe({
-      whitelist: true,            // remove campos que não estão no DTO
-      forbidNonWhitelisted: true, // erro 400 se mandar campo a mais
-      transform: true,            // converte tipos (string do param -> number, etc.)
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true,
     }),
   );
-  await app.listen(process.env.PORT ?? 3000);
   app.useGlobalFilters(new AllExceptionsFilter());
+  app.useGlobalInterceptors(app.get(UserSyncInterceptor));
+  await app.listen(process.env.PORT ?? 3000);
 }
 await bootstrap();

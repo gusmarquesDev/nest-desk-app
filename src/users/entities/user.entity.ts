@@ -1,6 +1,6 @@
 import {
   Column, CreateDateColumn, Entity,
-  PrimaryGeneratedColumn, UpdateDateColumn,
+  PrimaryColumn, UpdateDateColumn,
 } from 'typeorm';
 
 export enum UserRole {
@@ -11,7 +11,7 @@ export enum UserRole {
 
 @Entity('users')
 export class User {
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryColumn('uuid')
   id: string;
 
   @Column()
