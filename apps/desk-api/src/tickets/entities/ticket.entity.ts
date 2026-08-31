@@ -61,4 +61,9 @@ export class Ticket {
       Object.assign(this, props);
       this.id = id ?? crypto.randomUUID();
   }
+
+  resolve(): void {
+    this.status = TicketStatus.RESOLVED;
+    this.finishedAt = new Date();
+  }
 }

@@ -42,8 +42,15 @@ export class TicketsController {
     return this.ticketsService.update(id, dto);
   }
 
+  @Post(':id/resolve')
+  @UseGuards(RolesGuard)
+  @Roles('AGENT', 'ADMIN')
+  resolve(@Param('id', ParseUUIDPipe) id: string) {
+    return this.ticketsService.resolve(id);
+  }
+
   @Delete(':id')
   remove(@Param('id', ParseUUIDPipe) id: string) {
-    return this.ticketsService.remove(+id);
+    return this.ticketsService.remove(id);
   }
 }

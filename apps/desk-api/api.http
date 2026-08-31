@@ -81,6 +81,10 @@ Authorization: Bearer {{token}}
 }
 
 ###
+POST http://localhost:3000/tickets/{{ticket_id}}/resolve
+Authorization: Bearer {{token}}
+
+###
 POST http://localhost:3000/tickets/{{ticket_id}}/assign/{{user_id}}
 Authorization: Bearer {{token}}
 
@@ -105,3 +109,9 @@ Authorization: Bearer {{token}}
 ###
 GET http://localhost:3000/tickets/{{ticket_id}}/messages
 Authorization: Bearer {{token}}
+
+
+### ─── NOTIFICATIONS ────────────────────────────────────────────────
+
+###
+GET http://localhost:3001/notifications
